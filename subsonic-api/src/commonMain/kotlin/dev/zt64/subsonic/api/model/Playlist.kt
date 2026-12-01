@@ -47,6 +47,9 @@ public sealed interface SongCollection {
  * @property readOnly Whether the playlist is read-only
  * @property allowedUsers List of usernames with access to the playlist
  * @property validUntil Expiration timestamp for temporary playlists
+ * @property starredAt Timestamp when the playlist was starred, or null if unstarred.
+ * Note: Starring playlists (via `playlistId` on `star`/`unstar`) is non-standard in the legacy
+ * Subsonic API and may only be supported by Navidrome and compatible OpenSubsonic servers.
  * @property songs List of songs in the playlist
  */
 @Serializable
