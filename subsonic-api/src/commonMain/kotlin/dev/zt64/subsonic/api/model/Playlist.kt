@@ -70,6 +70,9 @@ public data class Playlist internal constructor(
     val allowedUsers: List<String> = emptyList(),
     @Serializable(with = LenientInstantSerializer::class)
     val validUntil: Instant? = null,
+    @SerialName("starred")
+    @Serializable(with = LenientInstantSerializer::class)
+    val starredAt: Instant? = null,
     @SerialName("entry")
     override val songs: List<Song> = emptyList()
 ) : SongCollection
