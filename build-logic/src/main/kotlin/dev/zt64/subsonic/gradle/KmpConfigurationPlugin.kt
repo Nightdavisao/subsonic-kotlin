@@ -9,9 +9,7 @@ import org.gradle.api.provider.Property
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.getByType
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jlleitschuh.gradle.ktlint.KtlintExtension
 
 @Suppress("unused")
@@ -80,7 +78,6 @@ class KmpConfigurationPlugin : Plugin<Project> {
         configureMaintenance(target)
     }
 
-    @OptIn(ExperimentalWasmDsl::class)
     private fun configureKmp(target: Project) {
         target.apply(plugin = "org.jetbrains.kotlin.multiplatform")
         target.extensions.configure<KotlinMultiplatformExtension> {
@@ -89,51 +86,10 @@ class KmpConfigurationPlugin : Plugin<Project> {
 
             jvm()
 
-            // These tests kinda suck and are very error-prone so not sure what the best action is
-            listOf(js(), wasmJs()).forEach { jsTargetDsl ->
-                with(jsTargetDsl) {
-                    nodejs {
-                        testTask {
-                            failOnNoDiscoveredTests = false
-                        }
-                    }
-
-                    // Browser is annoying so I'll just leave it disabled
-                    // browser {
-                    //     testTask {
-                    //         failOnNoDiscoveredTests = false
-                    //     }
-                    // }
-                }
-            }
-
-            linuxArm64()
-            linuxX64()
-            mingwX64()
-            apple()
-
             compilerOptions {
                 freeCompilerArgs.add("-Xconsistent-data-class-copy-visibility")
             }
         }
-    }
-
-    private fun KotlinMultiplatformExtension.apple(configure: KotlinNativeTarget.() -> Unit = {}) {
-        val isMacOs = System.getProperty("os.name").lowercase().contains("mac")
-
-        if (!isMacOs) return
-
-        listOf(
-            iosX64(),
-            iosArm64(),
-            iosSimulatorArm64(),
-            macosArm64(),
-            tvosArm64(),
-            tvosSimulatorArm64(),
-            watchosArm32(),
-            watchosArm64(),
-            watchosSimulatorArm64()
-        ).forEach(configure)
     }
 
     private fun configureMaintenance(target: Project) {

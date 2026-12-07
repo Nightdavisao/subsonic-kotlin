@@ -37,18 +37,6 @@ kotlin {
                 implementation(libs.ktor.client.okhttp)
             }
         }
-
-        nativeTest {
-            dependencies {
-                implementation(libs.ktor.client.curl)
-            }
-        }
-
-        jsTest {
-            dependencies {
-                implementation(libs.ktor.client.js)
-            }
-        }
     }
 }
 
