@@ -51,12 +51,12 @@ public data class Artist internal constructor(
  */
 @Serializable
 public data class ArtistInfo internal constructor(
-    val musicBrainzId: String?,
-    val biography: String?,
+    val musicBrainzId: String? = null,
+    val biography: String? = null,
     val smallImageUrl: String,
     val mediumImageUrl: String,
     val largeImageUrl: String,
-    val lastFmUrl: String?,
+    val lastFmUrl: String? = null,
     @SerialName("similarArtist")
     val similarArtists: List<Artist> = emptyList()
 )

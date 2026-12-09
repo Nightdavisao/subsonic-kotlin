@@ -142,12 +142,12 @@ public data class Song internal constructor(
      */
     @Serializable
     public data class ReplayGain internal constructor(
-        val albumGain: Float?,
-        val albumPeak: Float?,
-        val trackGain: Float?,
-        val trackPeak: Float?,
-        val baseGain: Float?,
-        val fallbackGain: Float?
+        val albumGain: Float? = null,
+        val albumPeak: Float? = null,
+        val trackGain: Float? = null,
+        val trackPeak: Float? = null,
+        val baseGain: Float? = null,
+        val fallbackGain: Float? = null
     )
 
     /**
@@ -179,8 +179,8 @@ public data class Song internal constructor(
     @Serializable
     public data class Movement internal constructor(
         val name: String,
-        val number: Int?,
-        val count: Int?
+        val number: Int? = null,
+        val count: Int? = null
     )
 }
 
@@ -193,7 +193,7 @@ public data class Song internal constructor(
 @Serializable
 public data class Contributor internal constructor(
     val role: String,
-    val subRole: String?,
+    val subRole: String? = null,
     val artist: Artist
 )
 
@@ -240,7 +240,7 @@ public data class StructuredLyrics internal constructor(
      */
     @Serializable
     public data class Line internal constructor(
-        val start: Int?,
+        val start: Int? = null,
         val value: String
     )
 }

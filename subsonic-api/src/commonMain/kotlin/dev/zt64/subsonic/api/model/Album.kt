@@ -115,12 +115,12 @@ public data class Album internal constructor(
  */
 @Serializable
 public data class AlbumInfo internal constructor(
-    val musicBrainzId: String?,
-    val largeImageUrl: String?,
-    val mediumImageUrl: String?,
-    val smallImageUrl: String?,
-    val lastFmUrl: String?,
-    val notes: String?
+    val musicBrainzId: String? = null,
+    val largeImageUrl: String? = null,
+    val mediumImageUrl: String? = null,
+    val smallImageUrl: String? = null,
+    val lastFmUrl: String? = null,
+    val notes: String? = null
 )
 
 /**

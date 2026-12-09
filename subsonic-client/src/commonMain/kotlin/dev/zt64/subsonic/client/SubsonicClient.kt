@@ -1,3 +1,9 @@
+/*
+ * Navic - https://codeberg.org/paige/Navic
+ * Copyright (c) 2026 paige & contributors
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+
 package dev.zt64.subsonic.client
 
 import dev.zt64.subsonic.api.SubsonicApi
@@ -9,6 +15,9 @@ import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.UserAgent
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
+import io.ktor.client.request.get
+import io.ktor.client.request.parameter
+import io.ktor.client.statement.bodyAsBytes
 import io.ktor.http.takeFrom
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
@@ -96,4 +105,16 @@ public class SubsonicClient(
     override fun close() {
         httpClient.close()
     }
+
+    /**
+     * Raw body of a rest call, for callers that decode it themselves.
+     */
+    public suspend fun rawBytes(
+        endpoint: String,
+        vararg parameters: Pair<String, String>
+    ): ByteArray = httpClient
+        .get("$endpoint.view") {
+            parameters.forEach { (key, value) -> parameter(key, value) }
+        }
+        .bodyAsBytes()
 }
