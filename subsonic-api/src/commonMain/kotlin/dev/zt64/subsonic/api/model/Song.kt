@@ -112,6 +112,9 @@ public data class Song internal constructor(
     @Serializable(with = LenientInstantSerializer::class)
     @SerialName("starred")
     override val starredAt: Instant? = null,
+    @Serializable(with = LenientInstantSerializer::class)
+    @SerialName("created")
+    val createdAt: Instant? = null,
     @SerialName("coverArt")
     override val coverArtId: String? = null,
     override val musicBrainzId: String? = null,
