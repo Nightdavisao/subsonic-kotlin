@@ -18,8 +18,6 @@ import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.statement.bodyAsBytes
-import io.ktor.http.appendPathSegments
-import io.ktor.http.encodedPath
 import io.ktor.http.takeFrom
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
@@ -85,14 +83,8 @@ public class SubsonicClient(
                 install(HttpTimeout)
 
                 defaultRequest {
-                    val endpointPath = url.encodedPath.trim('/')
                     url {
-                        val root = normalizedBaseUrl.trimEnd('/')
-                        takeFrom(root)
-                        appendPathSegments("rest")
-                        if (endpointPath.isNotEmpty() && endpointPath != "rest") {
-                            appendPathSegments(endpointPath.split('/'))
-                        }
+                        takeFrom("$normalizedBaseUrl/rest/")
                         params.forEach { (k, v) -> parameters[k] = v }
                     }
                 }
